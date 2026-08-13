@@ -1,0 +1,119 @@
+{
+  "name": "scene-score",
+  "displayName": "SceneScore - TTRPG Music Director",
+  "description": "A DM-controlled DND soundtrack agent powered by VS Code GPT/Copilot and a local audio library.",
+  "version": "0.2.0",
+  "publisher": "local-development",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/volonearchmage/scene-score.git"
+  },
+  "homepage": "https://github.com/volonearchmage/scene-score#readme",
+  "bugs": {
+    "url": "https://github.com/volonearchmage/scene-score/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ttrpg",
+    "dnd",
+    "music",
+    "copilot",
+    "language-model"
+  ],
+  "activationEvents": [
+    "onCommand:sceneScore.initializeWorkspace",
+    "onCommand:sceneScore.validateWorkspace",
+    "onCommand:sceneScore.scoreSelection",
+    "onCommand:sceneScore.openPlayer",
+    "onCommand:sceneScore.openLibrary",
+    "onCommand:sceneScore.stopAll"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sceneScore.initializeWorkspace",
+        "title": "SceneScore: 初始化战役配置"
+      },
+      {
+        "command": "sceneScore.validateWorkspace",
+        "title": "SceneScore: 校验战役与音乐库"
+      },
+      {
+        "command": "sceneScore.scoreSelection",
+        "title": "SceneScore: 为选中剧情配乐",
+        "icon": "$(music)"
+      },
+      {
+        "command": "sceneScore.openPlayer",
+        "title": "SceneScore: 打开播放器"
+      },
+      {
+        "command": "sceneScore.openLibrary",
+        "title": "SceneScore: 打开音乐库"
+      },
+      {
+        "command": "sceneScore.stopAll",
+        "title": "SceneScore: 停止全部声音"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "sceneScore.scoreSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@100"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "sceneScore.scoreSelection",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SceneScore",
+      "properties": {
+        "sceneScore.campaignProfilePath": {
+          "type": "string",
+          "default": ".scene-score/campaign.json",
+          "description": "相对于工作区根目录的战役设定文件。"
+        },
+        "sceneScore.musicCatalogPath": {
+          "type": "string",
+          "default": ".scene-score/music-catalog.json",
+          "description": "相对于工作区根目录的本地音乐目录文件。"
+        },
+        "sceneScore.preferredModelFamily": {
+          "type": "string",
+          "default": "",
+          "description": "可选的 VS Code/Copilot 模型 family；留空时优先选择可用 GPT 模型。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:compile": "tsc -p tsconfig.test.json",
+    "test": "npm run test:compile && node --test .test-dist/test/*.test.js",
+    "check": "npm run typecheck && npm run build && npm test",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npm run check && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

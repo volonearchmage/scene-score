@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": ".test-dist",
+    "sourceMap": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src/domain.ts",
+    "src/errors.ts",
+    "src/jsonValidation.ts",
+    "src/configValidation.ts",
+    "src/catalogEditing.ts",
+    "src/decision.ts",
+    "src/narrative.ts",
+    "src/playbackPlan.ts",
+    "src/playbackSession.ts",
+    "src/prompt.ts",
+    "src/suggestion.ts",
+    "src/tagging.ts",
+    "test/**/*.ts"
+  ]
+}

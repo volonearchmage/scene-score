@@ -1,0 +1,13 @@
+.test-dist/**
+.gitignore
+.vscode/**
+audit/**
+docs/**
+scripts/**
+src/**
+test/**
+webview/**
+dist/*.map
+esbuild.mjs
+tsconfig*.json
+package-lock.json

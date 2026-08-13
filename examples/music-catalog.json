@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "id": "music-harbor",
+      "title": "雾港",
+      "file": "audio/music/harbor.ogg",
+      "role": "music",
+      "moods": [
+        "不安",
+        "克制"
+      ],
+      "locations": [
+        "港城",
+        "酒馆",
+        "仓库"
+      ],
+      "purposes": [
+        "exploration",
+        "social"
+      ],
+      "styles": [
+        "暗色氛围"
+      ],
+      "energy": 0.3,
+      "tension": 0.4,
+      "vocals": false,
+      "loop": true,
+      "notes": "低调、不会抢对白，可作为港城篇章的主色。",
+      "license": {
+        "source": "请填写作者、生成服务或素材库及凭证位置",
+        "allowedUses": [
+          "private_session"
+        ],
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "id": "music-chase",
+      "title": "屋脊追逐",
+      "file": "audio/music/chase.ogg",
+      "role": "music",
+      "moods": [
+        "紧张",
+        "迫近"
+      ],
+      "locations": [
+        "城市",
+        "屋顶"
+      ],
+      "purposes": [
+        "chase",
+        "combat"
+      ],
+      "styles": [
+        "弦乐节奏"
+      ],
+      "energy": 0.9,
+      "tension": 0.85,
+      "vocals": false,
+      "loop": true,
+      "notes": "只在追逐或战斗明确开始后使用。",
+      "license": {
+        "source": "请填写来源",
+        "allowedUses": [
+          "private_session"
+        ],
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "id": "ambience-rain",
+      "title": "港城雨声",
+      "file": "audio/ambience/rain.ogg",
+      "role": "ambience",
+      "moods": [
+        "潮湿",
+        "阴冷"
+      ],
+      "locations": [
+        "港城",
+        "室外"
+      ],
+      "purposes": [
+        "exploration",
+        "social",
+        "chase"
+      ],
+      "styles": [
+        "自然环境"
+      ],
+      "energy": 0.1,
+      "tension": 0.2,
+      "vocals": false,
+      "loop": true,
+      "notes": "可跨场景保留，进入密闭室内后停止。",
+      "license": {
+        "source": "请填写来源",
+        "allowedUses": [
+          "private_session",
+          "noncommercial_stream"
+        ],
+        "attributionRequired": true,
+        "attributionText": "Rain ambience by 示例作者（请替换）"
+      }
+    },
+    {
+      "id": "stinger-door",
+      "title": "铁门开启",
+      "file": "audio/stinger/door.wav",
+      "role": "stinger",
+      "moods": [
+        "揭示"
+      ],
+      "locations": [
+        "仓库",
+        "地牢"
+      ],
+      "purposes": [
+        "reveal"
+      ],
+      "styles": [
+        "音效"
+      ],
+      "energy": 0.5,
+      "tension": 0.6,
+      "vocals": false,
+      "loop": false,
+      "notes": "门后内容首次揭示时播放一次。",
+      "license": {
+        "source": "请填写来源",
+        "allowedUses": [
+          "private_session"
+        ],
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    }
+  ]
+}
